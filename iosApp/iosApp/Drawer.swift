@@ -36,7 +36,7 @@ struct NavigationDrawer: View {
                 .frame(width: self.width)
                 .background(self.theme.colorMain)
                 .offset(x: self.isOpen ? 0 : -self.width)
-                .animation(.default)
+                .animation(.default, value: self.isOpen)
             Spacer()
         }
         .navigationBarColorAndFontSize(
@@ -82,8 +82,7 @@ struct DrawerContent: View {
                         .background(self.theme.colorCommon)
                     LazyVGrid(columns: columns, spacing: 0) {
                         let predefinedWithGroups = self.artists.predefinedArtistsWithGroups()
-                        ForEach(0..<predefinedWithGroups.count, id: \.self) { index in
-                            let artistOrGroup = predefinedWithGroups[index]
+                        ForEach(predefinedWithGroups, id: \.self) { artistOrGroup in
                             let isPredefined = AppStateMachine.predefinedList.contains(artistOrGroup)
                             if (isPredefined) {
                                 ArtistItem(artist: artistOrGroup, theme: self.theme, onArtistClick: onArtistClick)
@@ -103,6 +102,7 @@ struct DrawerContent: View {
                             }
                         }
                         .frame(maxWidth: .infinity, maxHeight: geometry.size.height)
+                        .animation(.default, value: self.expandedGroup)
                     }
                     Spacer()
                 }

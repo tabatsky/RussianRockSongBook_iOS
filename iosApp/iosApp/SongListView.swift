@@ -115,30 +115,24 @@ struct SongListView: View {
                         self.onPerformAction(LocalScroll(songIndex: Int32(position)))
                     }
                 })
-                .navigationBarItems(leading:
-                        Button(action: {
-                            Task.detached { @MainActor in
-                                self.onPerformAction(DrawerClick())
-                            }
-                        }) {
-                            Image("ic_drawer")
-                                .resizable()
-                                .frame(width: 32.0, height: 32.0)
-                                .accessibilityLabel("drawerButton")
-                        }, trailing: Spacer())
                 .navigationTitle(
                     Text(self.localState.currentArtist)
                 )
                 .navigationBarTitleDisplayMode(.inline)
-                .navigationBarItems(trailing: Button(action: {
-                    Task.detached { @MainActor in
-                        openSettings()
-                    }
-                }) {
-                    Image("ic_settings")
-                        .resizable()
-                        .frame(width: 32.0, height: 32.0)
-                })
+                .toolbar {
+                    SongListToolbar(
+                            onDrawer: {
+                                Task.detached { @MainActor in
+                                    self.onPerformAction(DrawerClick())
+                                }
+                            },
+                            onSettings: {
+                                Task.detached { @MainActor in
+                                    openSettings()
+                                }
+                            }
+                        )
+                }
                 .navigationBarColorAndFontSize(
                     backgroundColor: self.theme.colorCommon,
                     titleColor: colorBlack,
@@ -151,6 +145,47 @@ struct SongListView: View {
     func openSettings() {
         self.onPerformAction(OpenSettings())
         self.songListComponent?.onSettingsClicked()
+    }
+}
+
+struct SongListToolbar: ToolbarContent {
+    let onDrawer: () -> Void
+    let onSettings: () -> Void
+
+    var body: some ToolbarContent {
+        if #available(iOS 26.0, *) {
+            ToolbarItem(placement: .topBarLeading) {
+                ToolbarIconButton(imageName: "ic_drawer", action: onDrawer)
+                    .accessibilityLabel("drawerButton")
+            }
+            .sharedBackgroundVisibility(.hidden)
+
+            ToolbarItem(placement: .topBarTrailing) {
+                ToolbarIconButton(imageName: "ic_settings", action: onSettings)
+            }
+            .sharedBackgroundVisibility(.hidden)
+        } else {
+            ToolbarItem(placement: .topBarLeading) {
+                ToolbarIconButton(imageName: "ic_drawer", action: onDrawer)
+                    .accessibilityLabel("drawerButton")
+            }
+            ToolbarItem(placement: .topBarTrailing) {
+                ToolbarIconButton(imageName: "ic_settings", action: onSettings)
+            }
+        }
+    }
+}
+
+struct ToolbarIconButton: View {
+    let imageName: String
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Image(imageName)
+                .resizable()
+                .frame(width: 32, height: 32)
+        }
     }
 }
 

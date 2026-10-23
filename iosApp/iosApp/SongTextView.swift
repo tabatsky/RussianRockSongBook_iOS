@@ -158,68 +158,41 @@ struct SongTextView: View {
             }
         })
         .background(self.theme.colorBg)
-        .navigationBarItems(leading: Button(action: {
-            Task.detached { @MainActor in
-                self.onPerformAction(BackClick())
-                self.songTextComponent?.onBackPressed()
-            }
-        }) {
-            Image("ic_back")
-                .resizable()
-                .frame(width: 32.0, height: 32.0)
-        }, trailing: HStack {
-            Button(action: {
-                if (!self.isEditorMode) {
-                    self.isAutoScroll.toggle()
-                }
-            }) {
-                if (self.isAutoScroll) {
-                    Image("ic_pause")
-                        .resizable()
-                        .frame(width: 32.0, height: 32.0)
-                } else {
-                    Image("ic_play")
-                        .resizable()
-                        .frame(width: 32.0, height: 32.0)
-                }
-            }
-            Button(action: {
-                Task.detached { @MainActor in
-                    self.onPerformAction(LocalPrevClick())
-                }
-            }) {
-                Image("ic_left")
-                    .resizable()
-                    .frame(width: 32.0, height: 32.0)
-            }
-            Button(action: {
-                Task.detached { @MainActor in
-                    self.onPerformAction(FavoriteToggle(emptyListCallback: {
-                        self.songTextComponent?.onBackPressed()
-                    }))
-                }
-            }) {
-                if (song.favorite) {
-                    Image("ic_delete")
-                        .resizable()
-                        .frame(width: 32.0, height: 32.0)
-                } else {
-                    Image("ic_star")
-                        .resizable()
-                        .frame(width: 32.0, height: 32.0)
-                }
-            }
-            Button(action: {
-                Task.detached { @MainActor in
-                    self.onPerformAction(LocalNextClick())
-                }
-            }) {
-                Image("ic_right")
-                    .resizable()
-                    .frame(width: 32.0, height: 32.0)
-            }
-        })
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            SongTextToolbar(
+                isAutoScroll: self.isAutoScroll,
+                isFavorite: song.favorite,
+                onBack: {
+                    Task.detached { @MainActor in
+                        self.onPerformAction(BackClick())
+                        self.songTextComponent?.onBackPressed()
+                    }
+                },
+                onAutoScroll: {
+                    if (!self.isEditorMode) {
+                        self.isAutoScroll.toggle()
+                    }
+                },
+                onFavorite: {
+                    Task.detached { @MainActor in
+                        self.onPerformAction(FavoriteToggle(emptyListCallback: {
+                            self.songTextComponent?.onBackPressed()
+                        }))
+                    }
+                },
+                onLeft: {
+                    Task.detached { @MainActor in
+                        self.onPerformAction(LocalPrevClick())
+                    }
+                },
+                onRight: {
+                    Task.detached { @MainActor in
+                        self.onPerformAction(LocalNextClick())
+                    }
+                }
+            )
+        }
         .navigationBarColorAndFontSize(
             backgroundColor: self.theme.colorCommon,
             titleColor: colorBlack,
@@ -508,6 +481,65 @@ struct SongTextBody: View {
                 sp.scrollTo("text", anchor: UnitPoint(x: 0.0, y: self.scrollY / deltaHeight))
             } else {
                 self.scrollY = deltaHeight
+            }
+        }
+    }
+}
+
+struct SongTextToolbar: ToolbarContent {
+    let isAutoScroll: Bool
+    let isFavorite: Bool
+    let onBack: () -> Void
+    let onAutoScroll: () -> Void
+    let onFavorite: () -> Void
+    let onLeft: () -> Void
+    let onRight: () -> Void
+
+    var body: some ToolbarContent {
+        if #available(iOS 26.0, *) {
+            ToolbarItem(placement: .topBarLeading) {
+                ToolbarIconButton(imageName: "ic_back", action: onBack)
+            }
+            .sharedBackgroundVisibility(.hidden)
+
+            ToolbarItem(placement: .topBarTrailing) {
+                let imgName = self.isAutoScroll ? "ic_pause" : "ic_play"
+                ToolbarIconButton(imageName: imgName, action: onAutoScroll)
+            }
+            .sharedBackgroundVisibility(.hidden)
+            
+            ToolbarItem(placement: .topBarTrailing) {
+                ToolbarIconButton(imageName: "ic_left", action: onLeft)
+            }
+            .sharedBackgroundVisibility(.hidden)
+            
+            ToolbarItem(placement: .topBarTrailing) {
+                let imgName = self.isFavorite ? "ic_delete" : "ic_star"
+                ToolbarIconButton(imageName: imgName, action: onFavorite)
+            }
+            .sharedBackgroundVisibility(.hidden)
+            
+            ToolbarItem(placement: .topBarTrailing) {
+                ToolbarIconButton(imageName: "ic_right", action: onRight)
+            }
+            .sharedBackgroundVisibility(.hidden)
+        } else {
+            ToolbarItem(placement: .topBarLeading) {
+                ToolbarIconButton(imageName: "ic_back", action: onBack)
+            }
+            ToolbarItem(placement: .topBarTrailing) {
+                let imgName = self.isAutoScroll ? "ic_pause" : "ic_play"
+                ToolbarIconButton(imageName: imgName, action: onAutoScroll)
+            }
+            ToolbarItem(placement: .topBarTrailing) {
+                ToolbarIconButton(imageName: "ic_left", action: onLeft)
+            }
+            ToolbarItem(placement: .topBarTrailing) {
+                let imgName = self.isFavorite ? "ic_delete" : "ic_star"
+                ToolbarIconButton(imageName: imgName, action: onFavorite)
+            }
+            ToolbarItem(placement: .topBarTrailing) {
+                ToolbarIconButton(imageName: "ic_right", action: onRight)
             }
         }
     }

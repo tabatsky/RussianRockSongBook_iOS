@@ -176,18 +176,6 @@ struct SongListToolbar: ToolbarContent {
     }
 }
 
-struct ToolbarIconButton: View {
-    let imageName: String
-    let action: () -> Void
-
-    var body: some View {
-        Button(action: action) {
-            Image(imageName)
-                .resizable()
-                .frame(width: 32, height: 32)
-        }
-    }
-}
 
 struct VisibleKey: PreferenceKey {
      static var defaultValue: Bool = false

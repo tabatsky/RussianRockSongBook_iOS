@@ -10,6 +10,7 @@
 		058557BB273AAA24004C7B11 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 058557BA273AAA24004C7B11 /* Assets.xcassets */; };
 		058557D9273AAEEB004C7B11 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 058557D8273AAEEB004C7B11 /* Preview Assets.xcassets */; };
 		2152FB042600AC8F00CF470E /* iOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2152FB032600AC8F00CF470E /* iOSApp.swift */; };
+		CE00C7B2308B0A8100AAB4BB /* ToolbarIconButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE00C7B1308B0A7A00AAB4BB /* ToolbarIconButton.swift */; };
 		CE0F15642AD60F8100F27CED /* ContainerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE0F15632AD60F8100F27CED /* ContainerView.swift */; };
 		CE0F57442AD9253D0080E6B1 /* ChordViewer.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE0F57432AD9253D0080E6B1 /* ChordViewer.swift */; };
 		CE0F575D2AD92EFA0080E6B1 /* FretboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE0F575C2AD92EFA0080E6B1 /* FretboardView.swift */; };
@@ -83,6 +84,7 @@
 		7555FF7B242A565900829871 /* Песенник русского рока.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Песенник русского рока.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		7555FF8C242A565B00829871 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		7DAFED8D08E06B7BEE0D0422 /* Pods-iosApp.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-iosApp.release.xcconfig"; path = "Target Support Files/Pods-iosApp/Pods-iosApp.release.xcconfig"; sourceTree = "<group>"; };
+		CE00C7B1308B0A7A00AAB4BB /* ToolbarIconButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolbarIconButton.swift; sourceTree = "<group>"; };
 		CE0F15632AD60F8100F27CED /* ContainerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContainerView.swift; sourceTree = "<group>"; };
 		CE0F57432AD9253D0080E6B1 /* ChordViewer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChordViewer.swift; sourceTree = "<group>"; };
 		CE0F575C2AD92EFA0080E6B1 /* FretboardView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FretboardView.swift; sourceTree = "<group>"; };
@@ -199,6 +201,7 @@
 		7555FF7D242A565900829871 /* iosApp */ = {
 			isa = PBXGroup;
 			children = (
+				CE00C7B1308B0A7A00AAB4BB /* ToolbarIconButton.swift */,
 				CE11C7D52AE0B06D00A7716C /* AllChords.swift */,
 				CE82A5432B6DBAE200DE4D2B /* AppState.swift */,
 				058557BA273AAA24004C7B11 /* Assets.xcassets */,
@@ -463,6 +466,7 @@
 				CEF7EE3E2A942E6700A82218 /* NavigationBar.swift in Sources */,
 				CE1AF2192AD55E6E001ED685 /* AttributedSongTextBuilder.swift in Sources */,
 				CE11C7D62AE0B06D00A7716C /* AllChords.swift in Sources */,
+				CE00C7B2308B0A8100AAB4BB /* ToolbarIconButton.swift in Sources */,
 				CE11410E2A9ADC4E00DE09BE /* SongTextView.swift in Sources */,
 				CE82A5442B6DBAE200DE4D2B /* AppState.swift in Sources */,
 				CE3CC61C2AF87D3B00B5A0D7 /* CustomDialog.swift in Sources */,

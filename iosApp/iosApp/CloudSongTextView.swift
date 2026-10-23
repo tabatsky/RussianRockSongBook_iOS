@@ -149,39 +149,29 @@ struct CloudSongTextView: View {
             }
         })
         .background(self.theme.colorBg)
-        .navigationBarItems(leading:
-            Button(action: {
-                Task.detached { @MainActor in
-                    self.onPerformAction(BackClick())
-                    self.cloudSongTextComponent?.onBackPressed()
-                }
-            }) {
-                Image("ic_back")
-                    .resizable()
-                    .frame(width: 32.0, height: 32.0)
-        }, trailing: HStack {
-            Button(action: {
-                Task.detached { @MainActor in
-                    self.onPerformAction(CloudPrevClick())
-                }
-            }) {
-                Image("ic_left")
-                    .resizable()
-                    .frame(width: 32.0, height: 32.0)
-            }
-            let indexAndCount = "\(self.cloudState.currentCloudSongIndex + 1) / \(self.itemsAdapter.getCount())"
-            Text(indexAndCount)
-            Button(action: {
-                Task.detached { @MainActor in
-                    self.onPerformAction(CloudNextClick())
-                }
-            }) {
-                Image("ic_right")
-                    .resizable()
-                    .frame(width: 32.0, height: 32.0)
-            }
-        })
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            CloudSongTextToolbar(
+                currentIndex: Int(self.cloudState.currentCloudSongIndex),
+                count: self.itemsAdapter.getCount(),
+                onBack: {
+                    Task.detached { @MainActor in
+                        self.onPerformAction(BackClick())
+                        self.cloudSongTextComponent?.onBackPressed()
+                    }
+                },
+                onLeft: {
+                    Task.detached { @MainActor in
+                        self.onPerformAction(CloudPrevClick())
+                    }
+                },
+                onRight: {
+                    Task.detached { @MainActor in
+                        self.onPerformAction(CloudNextClick())
+                    }
+                }
+            )
+        }
         .navigationBarColorAndFontSize(
             backgroundColor: self.theme.colorCommon,
             titleColor: colorBlack,
@@ -243,6 +233,53 @@ struct CloudSongTextView: View {
     func onDislike() {
         print("dislike")
         self.onPerformAction(DislikeClick(cloudSong: self.cloudState.currentCloudSong!))
+    }
+}
+
+struct CloudSongTextToolbar: ToolbarContent {
+    let currentIndex: Int
+    let count: Int
+    let onBack: () -> Void
+    let onLeft: () -> Void
+    let onRight: () -> Void
+
+    var body: some ToolbarContent {
+        if #available(iOS 26.0, *) {
+            ToolbarItem(placement: .topBarLeading) {
+                ToolbarIconButton(imageName: "ic_back", action: onBack)
+            }
+            .sharedBackgroundVisibility(.hidden)
+
+            ToolbarItem(placement: .topBarTrailing) {
+                ToolbarIconButton(imageName: "ic_left", action: onLeft)
+            }
+            .sharedBackgroundVisibility(.hidden)
+            
+            let indexAndCount = "\(self.currentIndex + 1) / \(self.count)"
+            ToolbarItem(placement: .topBarTrailing) {
+                Text(indexAndCount)
+            }
+            .sharedBackgroundVisibility(.hidden)
+            
+            ToolbarItem(placement: .topBarTrailing) {
+                ToolbarIconButton(imageName: "ic_right", action: onRight)
+            }
+            .sharedBackgroundVisibility(.hidden)
+        } else {
+            ToolbarItem(placement: .topBarLeading) {
+                ToolbarIconButton(imageName: "ic_back", action: onBack)
+            }
+            ToolbarItem(placement: .topBarTrailing) {
+                ToolbarIconButton(imageName: "ic_left", action: onLeft)
+            }
+            let indexAndCount = "\(self.currentIndex + 1) / \(self.count)"
+            ToolbarItem(placement: .topBarTrailing) {
+                Text(indexAndCount)
+            }
+            ToolbarItem(placement: .topBarTrailing) {
+                ToolbarIconButton(imageName: "ic_right", action: onRight)
+            }
+        }
     }
 }
 

@@ -288,19 +288,18 @@ struct CloudSearchView: View {
             self.onPerformAction(BackupSearchFor(searchFor: self.searchFor))
         }
         .background(self.theme.colorBg)
-        .navigationBarItems(leading:
-                Button(action: {
-                    Task.detached { @MainActor in
-                        self.onPerformAction(BackClick())
-                        self.cloudSearchComponent?.onBackPressed()
-                    }
-                }) {
-                    Image("ic_back")
-                        .resizable()
-                        .frame(width: 32.0, height: 32.0)
-                }, trailing: Spacer())
         .navigationTitle(AppStateMachine.ARTIST_CLOUD_SONGS)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            CloudSearchToolbar(
+                    onBack: {
+                        Task.detached { @MainActor in
+                            self.onPerformAction(BackClick())
+                            self.cloudSearchComponent?.onBackPressed()
+                        }
+                    }
+                )
+        }
         .navigationBarColorAndFontSize(
             backgroundColor: self.theme.colorCommon,
             titleColor: colorBlack,
@@ -317,5 +316,22 @@ struct CloudSearchView: View {
     func selectOrderBy(orderBy: OrderBy) {
         self.onPerformAction(BackupSearchFor(searchFor: self.searchFor))
         self.onPerformAction(SelectOrderBy(orderBy: orderBy))
+    }
+}
+
+struct CloudSearchToolbar: ToolbarContent {
+    let onBack: () -> Void
+
+    var body: some ToolbarContent {
+        if #available(iOS 26.0, *) {
+            ToolbarItem(placement: .topBarLeading) {
+                ToolbarIconButton(imageName: "ic_back", action: onBack)
+            }
+            .sharedBackgroundVisibility(.hidden)
+        } else {
+            ToolbarItem(placement: .topBarLeading) {
+                ToolbarIconButton(imageName: "ic_back", action: onBack)
+            }
+        }
     }
 }

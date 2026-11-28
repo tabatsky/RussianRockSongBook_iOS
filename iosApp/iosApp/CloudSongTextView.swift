@@ -258,6 +258,8 @@ struct CloudSongTextToolbar: ToolbarContent {
             let indexAndCount = "\(self.currentIndex + 1) / \(self.count)"
             ToolbarItem(placement: .topBarTrailing) {
                 Text(indexAndCount)
+                    .fixedSize()
+                    .monospacedDigit()
             }
             .sharedBackgroundVisibility(.hidden)
             
@@ -275,6 +277,8 @@ struct CloudSongTextToolbar: ToolbarContent {
             let indexAndCount = "\(self.currentIndex + 1) / \(self.count)"
             ToolbarItem(placement: .topBarTrailing) {
                 Text(indexAndCount)
+                    .fixedSize()
+                    .monospacedDigit()
             }
             ToolbarItem(placement: .topBarTrailing) {
                 ToolbarIconButton(imageName: "ic_right", action: onRight)
